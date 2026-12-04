@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local AI Lab — 로컬 AI 가상 서버 대여</title>
+<meta name="description" content="학생과 IT 실무자를 위한 로컬 AI 가상 서버 대여 서비스">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><span class="logo">AI</span> Local AI Lab</a>
+  <button class="burger" aria-label="메뉴" onclick="document.body.classList.toggle('open')">☰</button>
+  <nav>
+    <a href="#about">회사 소개</a><a href="#system">시스템 소개</a><a href="#build">구축 안내</a>
+    <a href="#usage">사용법</a><a href="#apply">계정 신청</a><a href="#qna">질의 응답</a><a href="#map">오시는 길</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <p class="eyebrow">LOCAL AI VIRTUAL SERVER RENTAL</p>
+  <h1>내 데이터는 내 곁에,<br>AI는 더 가깝게.</h1>
+  <p>클라우드로 보내지 않아도 되는 로컬 AI 가상 서버를 대여해 드립니다.</p>
+  <a class="btn" href="#apply">계정 신청하기</a>
+</section>
+
+<section id="about">
+  <h2>회사 소개</h2>
+  <p>Local AI Lab은 클라우드 전문가들이 모여 만든 로컬 AI 인프라 서비스입니다. 학생과 IT 담당자가 복잡한 설치 없이 바로 AI를 실습하고 서비스할 수 있도록 준비된 가상 서버를 제공합니다.</p>
+  <div class="grid3">
+    <div class="card"><b>보안</b><p>데이터가 외부로 나가지 않는 폐쇄형 환경</p></div>
+    <div class="card"><b>간편</b><p>계정 발급 즉시 사용 가능한 사전 구성 이미지</p></div>
+    <div class="card"><b>합리적</b><p>학생 할인과 시간 단위 과금</p></div>
+  </div>
+</section>
+
+<section id="system">
+  <h2>시스템 소개</h2>
+  <div class="grid3">
+    <div class="card"><b>Student VM</b><p>vCPU 2 · RAM 8GB<br>실습·과제용</p></div>
+    <div class="card"><b>Pro VM</b><p>vCPU 8 · RAM 32GB<br>소형 LLM 서빙</p></div>
+    <div class="card"><b>GPU VM</b><p>vCPU 16 · RAM 64GB · GPU<br>모델 미세조정</p></div>
+  </div>
+  <p class="note">모든 VM에는 Ubuntu, Python(uv), Git, Ollama가 미리 설치되어 있습니다.</p>
+</section>
+
+<section id="build">
+  <h2>구축 안내</h2>
+  <ol class="steps">
+    <li><b>신청</b> 계정 신청서를 제출합니다.</li>
+    <li><b>승인</b> 담당자가 확인 후 이메일로 접속 정보를 보내 드립니다.</li>
+    <li><b>접속</b> SSH 키를 등록하고 서버에 접속합니다.</li>
+    <li><b>실습</b> 준비된 예제로 AI 서비스를 만들어 봅니다.</li>
+  </ol>
+</section>
+
+<section id="usage">
+  <h2>사용법</h2>
+<pre><code># 서버 접속
+ssh student@서버주소
+
+# 프로젝트 만들기
+uv init myproject --python 3.12
+
+# 로컬 모델 실행
+ollama run qwen2.5:1.5b</code></pre>
+</section>
+
+<section id="apply">
+  <h2>계정 신청</h2>
+  <form id="applyForm" class="form">
+    <label>이름<input name="name" required></label>
+    <label>이메일<input name="email" type="email" required></label>
+    <label>사용 목적
+      <select name="kind"><option>학생 실습</option><option>연구</option><option>업무</option></select>
+    </label>
+    <button class="btn" type="submit">신청하기</button>
+    <p id="applyMsg" class="note" role="status"></p>
+  </form>
+</section>
+
+<section id="qna">
+  <h2>질의 응답</h2>
+  <details><summary>학생도 이용할 수 있나요?</summary><p>네. 학생 이메일로 신청하시면 할인이 적용됩니다.</p></details>
+  <details><summary>제 데이터는 안전한가요?</summary><p>각 VM은 분리되어 있으며 외부 전송이 차단됩니다.</p></details>
+  <details><summary>사용 기간은 얼마나 되나요?</summary><p>기본 한 학기이며 연장 신청이 가능합니다.</p></details>
+</section>
+
+<section id="map">
+  <h2>오시는 길</h2>
+  <p>서울특별시 종로구 사직로 161<br>전화 123-4567 · 이메일 kilroy@nowhere.org</p>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 Local AI Lab · kilroy@nowhere.org · 서울특별시 종로구 사직로 161</p>
+</footer>
+
+<script>
+document.getElementById("applyForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = new FormData(e.target).get("name");
+  document.getElementById("applyMsg").textContent = name + "님, 신청이 접수되었습니다. (데모 페이지로 실제 전송은 되지 않습니다)";
+  e.target.reset();
+});
+document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("open")));
+</script>
+</body>
+</html>
