@@ -1,0 +1,16 @@
+[project]
+name = "grading"
+version = "0.1.0"
+description = "성적 처리 및 조회 시스템 (pandas + sqlite + streamlit)"
+requires-python = ">=3.12"
+dependencies = [
+    "streamlit",
+    "pandas",
+    "openpyxl",
+    "xlrd",
+    "openai",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = ["pytest"]
